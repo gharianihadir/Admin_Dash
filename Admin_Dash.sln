@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36915.13 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Admin_Dash", "Admin_Dash\Admin_Dash.csproj", "{AB5E713D-CA21-4466-8C45-2343E5455614}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AB5E713D-CA21-4466-8C45-2343E5455614}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AB5E713D-CA21-4466-8C45-2343E5455614}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AB5E713D-CA21-4466-8C45-2343E5455614}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AB5E713D-CA21-4466-8C45-2343E5455614}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A6F0C595-B407-4D5E-B666-EAA6EDE9E344}
+	EndGlobalSection
+EndGlobal
