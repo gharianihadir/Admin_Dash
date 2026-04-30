@@ -1,12 +1,245 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|c:\\users\\user\\source\\repos\\pfe_autoetl\\admin_dash\\admin_dash\\services\\metadataservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|solutionrelative:admin_dash\\services\\metadataservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|c:\\users\\user\\source\\repos\\pfe_autoetl\\admin_dash\\admin_dash\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|solutionrelative:admin_dash\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|c:\\users\\user\\source\\repos\\pfe_autoetl\\admin_dash\\admin_dash\\services\\dashboardbackgroundservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|solutionrelative:admin_dash\\services\\dashboardbackgroundservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|c:\\users\\user\\source\\repos\\pfe_autoetl\\admin_dash\\admin_dash\\services\\connectionstore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|solutionrelative:admin_dash\\services\\connectionstore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|c:\\users\\user\\source\\repos\\pfe_autoetl\\admin_dash\\admin_dash\\models\\selecttablesviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|solutionrelative:admin_dash\\models\\selecttablesviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|c:\\users\\user\\source\\repos\\pfe_autoetl\\admin_dash\\admin_dash\\models\\kpiviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|solutionrelative:admin_dash\\models\\kpiviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|c:\\users\\user\\source\\repos\\pfe_autoetl\\admin_dash\\admin_dash\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|solutionrelative:admin_dash\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|c:\\users\\user\\source\\repos\\pfe_autoetl\\admin_dash\\admin_dash\\hubs\\dashboardhub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|solutionrelative:admin_dash\\hubs\\dashboardhub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|c:\\users\\user\\source\\repos\\pfe_autoetl\\admin_dash\\admin_dash\\controllers\\setupcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|solutionrelative:admin_dash\\controllers\\setupcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|c:\\users\\user\\source\\repos\\pfe_autoetl\\admin_dash\\admin_dash\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|solutionrelative:admin_dash\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|c:\\users\\user\\source\\repos\\pfe_autoetl\\admin_dash\\admin_dash\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|solutionrelative:admin_dash\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|c:\\users\\user\\source\\repos\\pfe_autoetl\\admin_dash\\admin_dash\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|solutionrelative:admin_dash\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|c:\\users\\user\\source\\repos\\pfe_autoetl\\admin_dash\\admin_dash\\views\\setup\\selecttables.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|solutionrelative:admin_dash\\views\\setup\\selecttables.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|c:\\users\\user\\source\\repos\\pfe_autoetl\\admin_dash\\admin_dash\\views\\setup\\selectdatabase.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AB5E713D-CA21-4466-8C45-2343E5455614}|Admin_Dash\\Admin_Dash.csproj|solutionrelative:admin_dash\\views\\setup\\selectdatabase.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Dashboardbackgroundservice.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Services\\Dashboardbackgroundservice.cs",
+              "RelativeDocumentMoniker": "Admin_Dash\\Services\\Dashboardbackgroundservice.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Services\\Dashboardbackgroundservice.cs",
+              "RelativeToolTip": "Admin_Dash\\Services\\Dashboardbackgroundservice.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-30T12:12:48.809Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Connectionstore.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Services\\Connectionstore.cs",
+              "RelativeDocumentMoniker": "Admin_Dash\\Services\\Connectionstore.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Services\\Connectionstore.cs",
+              "RelativeToolTip": "Admin_Dash\\Services\\Connectionstore.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-30T12:12:34.325Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SelectTablesViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Models\\SelectTablesViewModel.cs",
+              "RelativeDocumentMoniker": "Admin_Dash\\Models\\SelectTablesViewModel.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Models\\SelectTablesViewModel.cs",
+              "RelativeToolTip": "Admin_Dash\\Models\\SelectTablesViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-30T12:12:08.16Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ErrorViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Models\\ErrorViewModel.cs",
+              "RelativeDocumentMoniker": "Admin_Dash\\Models\\ErrorViewModel.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Models\\ErrorViewModel.cs",
+              "RelativeToolTip": "Admin_Dash\\Models\\ErrorViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-30T12:11:57.447Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "KpiViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Models\\KpiViewModel.cs",
+              "RelativeDocumentMoniker": "Admin_Dash\\Models\\KpiViewModel.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Models\\KpiViewModel.cs",
+              "RelativeToolTip": "Admin_Dash\\Models\\KpiViewModel.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAowBoAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-30T11:02:38.603Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MetadataService.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Services\\MetadataService.cs",
+              "RelativeDocumentMoniker": "Admin_Dash\\Services\\MetadataService.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Services\\MetadataService.cs",
+              "RelativeToolTip": "Admin_Dash\\Services\\MetadataService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAABMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T18:37:35.205Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Admin_Dash\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Admin_Dash\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAEIBAAAAAAAAAADwv1sBAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-29T18:30:57.42Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "DashboardHub.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Hubs\\DashboardHub.cs",
+              "RelativeDocumentMoniker": "Admin_Dash\\Hubs\\DashboardHub.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Hubs\\DashboardHub.cs",
+              "RelativeToolTip": "Admin_Dash\\Hubs\\DashboardHub.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-30T12:11:38.906Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Admin_Dash\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Admin_Dash\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIcAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-30T10:41:33.175Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Program.cs",
+              "RelativeDocumentMoniker": "Admin_Dash\\Program.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Program.cs",
+              "RelativeToolTip": "Admin_Dash\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T19:37:28.105Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Admin_Dash\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Admin_Dash\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAFcAAAAAAAAAAAAwwGoAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T18:31:13.759Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "SetupController.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Controllers\\SetupController.cs",
+              "RelativeDocumentMoniker": "Admin_Dash\\Controllers\\SetupController.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Controllers\\SetupController.cs",
+              "RelativeToolTip": "Admin_Dash\\Controllers\\SetupController.cs",
+              "ViewState": "AgIAAHoAAAAAAAAAAAAswJAAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T18:28:23.103Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "SelectTables.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Views\\Setup\\SelectTables.cshtml",
+              "RelativeDocumentMoniker": "Admin_Dash\\Views\\Setup\\SelectTables.cshtml",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Views\\Setup\\SelectTables.cshtml",
+              "RelativeToolTip": "Admin_Dash\\Views\\Setup\\SelectTables.cshtml",
+              "ViewState": "AgIAAFoAAAAAAAAAAIBJwGYAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-29T18:28:08.848Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "SelectDatabase.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Views\\Setup\\SelectDatabase.cshtml",
+              "RelativeDocumentMoniker": "Admin_Dash\\Views\\Setup\\SelectDatabase.cshtml",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\PFE_AutoETL\\Admin_Dash\\Admin_Dash\\Views\\Setup\\SelectDatabase.cshtml",
+              "RelativeToolTip": "Admin_Dash\\Views\\Setup\\SelectDatabase.cshtml",
+              "ViewState": "AgIAAEIAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-29T18:27:39.009Z"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

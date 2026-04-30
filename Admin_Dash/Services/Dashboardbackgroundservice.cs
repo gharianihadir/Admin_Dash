@@ -1,4 +1,4 @@
-﻿using Admin_Dash.Hubs;
+using Admin_Dash.Hubs;
 using Microsoft.AspNetCore.SignalR;
 
 namespace Admin_Dash.Services
@@ -43,9 +43,7 @@ namespace Admin_Dash.Services
 
                     svc.SetConnection(store.ConnectionString);
 
-                    var data = await svc.GetDashboardDataAsync(
-                        store.FactTable,
-                        store.Dimensions);
+                    var data = await svc.GetDashboardDataAsync();
 
                     // Envoyer à TOUS les clients SignalR connectés
                     await _hub.Clients.All.SendAsync("refresh", data, stoppingToken);

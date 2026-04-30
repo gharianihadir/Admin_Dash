@@ -1,570 +1,277 @@
-﻿@model Admin_Dash.Models.KpiViewModel
+@model Admin_Dash.Models.KpiViewModel
 
+@* Filtre supprimé *@
 
-
-<div class="dropdown">
-    <button class="btn btn-outline-primary dropdown-toggle shadow-sm" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
-        <i class="bi bi-table me-1"></i> Sélectionner les tables
-    </button>
-    <ul class="dropdown-menu p-3 shadow border-0" aria-labelledby="dropdownMenuButton" style="min-width: 280px; max-height: 350px; overflow-y: auto;">
-        <li>
-            <div class="form-check mb-2">
-                <input class="form-check-input border-primary" type="checkbox" value="all" id="checkAll" checked onchange="toggleAll(this)">
-                <label class="form-check-label fw-bold text-primary" for="checkAll">
-                    Toutes les tables
-                </label>
-            </div>
-        </li>
-        <li><hr class="dropdown-divider"></li>
-        <div id="checkboxContainer">
-            @foreach (var tableName in Model.AllTables)
-            {
-            <li>
-                <div class="form-check">
-                    <input class="form-check-input table-checkbox item-check" type="checkbox"
-                           value="@tableName" id="check_@tableName" checked onchange="filterByCheckbox()">
-                    <label class="form-check-label text-dark" for="check_@tableName">
-                        @tableName
-                    </label>
-                </div>
-            </li>
-            }
-        </div>
-    </ul>   
-</div>
-   
-
-
-
+@* ══ KPI CARDS ══ *@
 <div class="container-fluid px-4 py-3">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 mb-0 text-gray-800">Dashboard Auto Update </h1>
-        <span class="badge bg-secondary"> @Model.FactTable</span>
+        <h1 class="h3 mb-0">Dashboard Auto Update</h1>
     </div>
 
     <div class="row">
-        <div class=" col-md-4 mb-4">
-            <div class="card border-left-primary shadow h-100 py-2 border-0 border-start border-primary border-4">
-                <div class="card-body">
-                    <div class="row no-gutters align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Changements</div>
-                            <div id="kpi-total" class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalChangesDetected</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class=" col-md-4 mb-4">
-            <div class="card border-left-success shadow h-100 py-2 border-0 border-start border-success border-4">
-                <div class="card-body">
-                    <div class="row no-gutters align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Aujourd'hui</div>
-                            <div id="kpi-today" class="h5 mb-0 font-weight-bold text-gray-800">@Model.TodayChanges</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-
-
         <div class="col-md-4 mb-4">
-            <div class="card border-left-info shadow h-100 py-2 border-0 border-start border-info border-4">
+            <div class="card border-0 border-start border-primary border-4 shadow h-100 py-2">
                 <div class="card-body">
-                    <div class="row no-gutters align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Packages ETL</div>
-                            <div id="kpi-packages" class="h5 mb-0 font-weight-bold text-gray-800">@Model.PackagesGenerated</div>
-                        </div>
-                    </div>
+                    <div class="text-xs fw-bold text-primary text-uppercase mb-1">Total Changements</div>
+                    <div id="kpi-total" class="h5 mb-0 fw-bold">@Model.TotalChangesDetected</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 border-start border-success border-4 shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs fw-bold text-success text-uppercase mb-1">Aujourd'hui</div>
+                    <div id="kpi-today" class="h5 mb-0 fw-bold">@Model.TodayChanges</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 border-start border-info border-4 shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs fw-bold text-info text-uppercase mb-1">Packages ETL</div>
+                    <div id="kpi-packages" class="h5 mb-0 fw-bold">@Model.PackagesGenerated</div>
                 </div>
             </div>
         </div>
     </div>
-
-
-
 
     <div class="row">
         <div class="col-12">
             <div class="card shadow mb-4">
                 <div class="card-header py-3">
-                    <h6 class="m-0 font-weight-bold text-primary">Types de Changements Détectés</h6>
+                    <h6 class="m-0 fw-bold text-primary">Types de Changements Détectés</h6>
                 </div>
                 <div class="card-body">
+                    <div style="height:350px;"><canvas id="typeChart"></canvas></div>
+                </div>
+            </div>
+        </div>
 
-                    <div style="height:350px;">
-                        <canvas id="typeChart"></canvas>
+        <div class="col-12">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 fw-bold text-primary">10 Dernières Modifications du Schéma</h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover" width="100%" cellspacing="0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Table</th>
+                                    <th>Type de Changement</th>
+                                    <th>Niveau de Risque</th>
+                                    <th>Date de Détection</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-recent">
+                                @foreach (var item in Model.RecentChanges)
+                                {
+                                    <tr class="change-row" data-table-name="@item.TableName">
+                                        <td><strong>@item.TableName</strong></td>
+                                        <td>@item.ChangeType</td>
+                                        <td>
+                                            <span class="badge @(item.RiskLevel == "High" ? "bg-danger" :
+                                                                                                                    item.RiskLevel == "Medium" ? "bg-warning text-dark" :
+                                                                                                                    "bg-success")">
+                                            @item.RiskLevel
+                                        </span>
+                                    </td>
+                                    <td>@item.DetectedAt.ToString("g")</td>
+                                </tr>
+                                                                }
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
-
-          
         </div>
 
-
-    <div class="card shadow mb-4">
-        <div class="card-header py-3">
-                <h6 class="m-0 font-weight-bold text-primary">10 Dernières Modifications du Schéma</h6>
-        </div>
-        <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-bordered table-hover" width="100%" cellspacing="0">
-                    <thead class="table-light">
-                        <tr>
-                            <th>Table</th>
-                            <th>Type de Changement</th>
-                            <th>Niveau de Risque</th>
-                            <th>Date de Détection</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tbody-recent">
-                        @foreach (var item in Model.RecentChanges)
-                        {
-
-                            <tr>
-                                <td><strong>@item.TableName</strong></td>
-                                <td>@item.ChangeType</td>
-                                <td>
-                                    <span class="badge @(item.RiskLevel == "High" ? "bg-danger" : (item.RiskLevel == "Medium" ? "bg-warning text-dark" : "bg-success"))">
-                                        @item.RiskLevel
-                                    </span>
-                                </td>
-                                <td>@item.DetectedAt.ToString("g")</td>
-                            </tr>
-                        }
-
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-    </div>
-    <div class="card shadow mb-4">
-        <div class="card-header py-3">
-            <h6 class="m-0 font-weight-bold text-primary">Suivi des Versions ETL</h6>
-        </div>
-        <div class="card-body">
-            <div style="height: 350px;">
-                <canvas id="versionLineChart"></canvas>
-            </div>
-        </div>
-
-    </div>
-    <div class="col-lg-12 mb-4">
-        <div class="card shadow mb-4">
-            <div class="card-header py-3">
-                <h6 class="m-0 font-weight-bold text-primary">Analyse des Impacts par Table</h6>
-            </div>
-            <div class="card-body">
-                <div style="height: 400px;">
-                    <canvas id="impactStackedChart"></canvas>
+        <div class="col-12">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 fw-bold text-primary">Suivi des Versions ETL</h6>
+                </div>
+                <div class="card-body">
+                    <div style="height:350px;"><canvas id="versionLineChart"></canvas></div>
                 </div>
             </div>
         </div>
 
+        <div class="col-lg-12 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 fw-bold text-primary">Analyse des Impacts par Table</h6>
+                </div>
+                <div class="card-body">
+                    <div style="height:400px;"><canvas id="impactStackedChart"></canvas></div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
- </div>                  
 
 @section Scripts {
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
     <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@@8.0.0/dist/browser/signalr.min.js"></script>
-    <script>
-
-    function toggleAll(source) {
-        // On récupère toutes les checkboxes individuelles
-        const checkboxes = document.querySelectorAll('.item-check');
-
-        checkboxes.forEach(cb => {
-            // Elles s'alignent sur l'état de la checkbox "Tout"
-            cb.checked = source.checked;
-        });
-
-        // On lance le filtrage du tableau
-        filterByCheckbox();
-    }
-
-    function filterByCheckbox() {
-        const masterCheck = document.getElementById("checkAll");
-        const itemChecks = document.querySelectorAll(".item-check");
-        const rows = document.querySelectorAll(".change-row");
-
-        // 1. Logique de synchronisation : Si une case est décochée, le "Tout" se décoche
-        const allChecked = Array.from(itemChecks).every(c => c.checked);
-        const noneChecked = Array.from(itemChecks).every(c => !c.checked);
-
-        if (allChecked) masterCheck.checked = true;
-        else masterCheck.checked = false;
-
-        // 2. Récupération des valeurs sélectionnées
-        const selectedTables = Array.from(itemChecks)
-                                    .filter(c => c.checked)
-                                    .map(c => c.value);
-
-        // 3. Filtrage visuel des lignes du tableau
-        rows.forEach(row => {
-            const tableName = row.getAttribute("data-table-name");
-
-            // On affiche si "Tout" est coché OU si la table est dans la liste
-            if (masterCheck.checked || selectedTables.includes(tableName)) {
-                row.style.display = "";
-            } else {
-                row.style.display = "none";
-            }
-        });
-    }
-    </script>
 
 
-
-    <script>
-                window.onbeforeunload = function () {
-            // Optionnel : afficher un loader si le traitement SQL est long
-            document.body.style.opacity = "0.5";
-        };
        
-              
-        // ================= GLOBAL CHART VARIABLES =================
-        let typeChart;
-        let riskChart;
-        let versionLineChart;
-        let impactStackedChart;
+   
 
-        // ================= INIT DATA =================
-        const typeLabels = JSON.parse('@Html.Raw(Json.Serialize(Model.ChangesByType.Keys))');
-        const typeValues = JSON.parse('@Html.Raw(Json.Serialize(Model.ChangesByType.Values))');
 
-        const riskLabels = JSON.parse('@Html.Raw(Json.Serialize(Model.ChangesByRisk.Keys))');
-        const riskValues = JSON.parse('@Html.Raw(Json.Serialize(Model.ChangesByRisk.Values))');
+    <!-- Scripts de gestion du Dashboard -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-        const labelsPkg = JSON.parse('@Html.Raw(Json.Serialize(Model.PackageVersions.Keys))');
-        const dataVersions = JSON.parse('@Html.Raw(Json.Serialize(Model.PackageVersions.Values))');
 
-        const labelsTables = JSON.parse('@Html.Raw(Json.Serialize(Model.TableImpacts.TableNames))');
-        const dataNewColumns = JSON.parse('@Html.Raw(Json.Serialize(Model.TableImpacts.NewColumns))');
-        const dataNewTables = JSON.parse('@Html.Raw(Json.Serialize(Model.TableImpacts.NewTables))');
-        const dataTypeChanges = JSON.parse('@Html.Raw(Json.Serialize(Model.TableImpacts.TypeChanges))');
+    <script>
 
-        // ================= TYPE CHART =================
-        const ctxType = document.getElementById('typeChart').getContext('2d');
-        typeChart = new Chart(ctxType, {
-            type: 'bar',
-            data: {
-                labels: typeLabels,
-                datasets: [{
-                    label: 'Nombre de changements',
-                    data: typeValues,
-                    backgroundColor: '#4e73df'
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false
+        // ═══════════════════════════════════════════════════════════
+        // REGISTRE DES INSTANCES CHART.JS
+        // Chart.js interdit new Chart() sur un canvas déjà utilisé.
+        // Ce registre garantit un destroy() avant chaque recréation.
+        // ═══════════════════════════════════════════════════════════
+        const _charts = {};
+
+        function makeChart(id, config) {
+            if (_charts[id]) {
+                _charts[id].destroy();
+                delete _charts[id];
             }
-        });
-
-        // ================= RISK CHART =================
-        const ctxRisk = document.getElementById('riskChart')?.getContext('2d');
-        if (ctxRisk) {
-            riskChart = new Chart(ctxRisk, {
-                type: 'doughnut',
-                data: {
-                    labels: riskLabels,
-                    datasets: [{
-                        data: riskValues,
-                        backgroundColor: ['#e74a3b', '#1cc88a', '#f1c40f']
-                    }]
-                }
-            });
+            _charts[id] = new Chart(document.getElementById(id), config);
+            return _charts[id];
         }
 
-        // ================= LINE CHART =================
-        const ctxLine = document.getElementById('versionLineChart').getContext('2d');
-        versionLineChart = new Chart(ctxLine, {
-            type: 'line',
-            data: {
-                labels: labelsPkg,
-                datasets: [{
-                    label: 'Version',
-                    data: dataVersions,
-                    borderColor: '#3b82f6',
-                    backgroundColor: 'rgba(59,130,246,0.1)',
-                    fill: true
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false
-            }
-        });
+        // ═══════════════════════════════════════════════════════════
+        // NORMALISATION DES DONNÉES
+        // Razor → PascalCase  |  AJAX JSON → camelCase
+        // Les deux cas sont gérés avec ??.
+        // ═══════════════════════════════════════════════════════════
+        function norm(data) {
+            const ti = data.tableImpacts ?? data.TableImpacts ?? {};
+            return {
+                total    : data.totalChangesDetected ?? data.TotalChangesDetected ?? 0,
+                today    : data.todayChanges         ?? data.TodayChanges         ?? 0,
+                packages : data.packagesGenerated    ?? data.PackagesGenerated    ?? 0,
 
-        // ================= IMPACT CHART =================
-        const ctxImpact = document.getElementById('impactStackedChart').getContext('2d');
-        impactStackedChart = new Chart(ctxImpact, {
-            type: 'bar',
-            data: {
-                labels: labelsTables,
-                datasets: [
-                    { label: 'Ajout Colonne', data: dataNewColumns, backgroundColor: '#3498db' },
-                    { label: 'Ajout Table', data: dataNewTables, backgroundColor: '#e67e22' },
-                    { label: 'Change Type', data: dataTypeChanges, backgroundColor: '#bdc3c7' }
-                ]
-            },
-            options: {
-                indexAxis: 'y',
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: { x: { stacked: true }, y: { stacked: true } }
-            }
-        });
+                typeKeys : Object.keys  (data.changesByType   ?? data.ChangesByType   ?? {}),
+                typeVals : Object.values(data.changesByType   ?? data.ChangesByType   ?? {}),
+                pkgKeys  : Object.keys  (data.packageVersions ?? data.PackageVersions ?? {}),
+                pkgVals  : Object.values(data.packageVersions ?? data.PackageVersions ?? {}),
 
-        // ================= SIGNALR =================
-        const conn = new signalR.HubConnectionBuilder()
-            .withUrl("/hub")
-            .withAutomaticReconnect()
-            .build();
+                impNames : ti.tableNames  ?? ti.TableNames  ?? [],
+                impCols  : ti.newColumns  ?? ti.NewColumns  ?? [],
+                impTbls  : ti.newTables   ?? ti.NewTables   ?? [],
+                impTypes : ti.typeChanges ?? ti.TypeChanges ?? [],
 
-        conn.on("refresh", function (data) {
+                recent : (data.recentChanges ?? data.RecentChanges ?? []).map(r => ({
+                    tableName  : r.tableName  ?? r.TableName  ?? '',
+                    changeType : r.changeType ?? r.ChangeType ?? '',
+                    riskLevel  : r.riskLevel  ?? r.RiskLevel  ?? '',
+                    detectedAt : r.detectedAt ?? r.DetectedAt ?? ''
+                }))
+            };
+        }
 
-            // KPI
-            document.getElementById("kpi-total").textContent = data.totalChangesDetected;
-            document.getElementById("kpi-today").textContent = data.todayChanges;
-            document.getElementById("kpi-packages").textContent = data.packagesGenerated;
+        // ═══════════════════════════════════════════════════════════
+        // RENDU COMPLET DU DASHBOARD
+        // Appelé à l'init ET après chaque réponse AJAX du filtre.
+        // ═══════════════════════════════════════════════════════════
+        function renderDashboard(raw) {
+            const d = norm(raw);
 
-            // TYPE
-            typeChart.data.labels = Object.keys(data.changesByType);
-            typeChart.data.datasets[0].data = Object.values(data.changesByType);
-            typeChart.update();
+            // ── KPIs ────────────────────────────────────────────────
+            document.getElementById('kpi-total').textContent    = d.total;
+            document.getElementById('kpi-today').textContent    = d.today;
+            document.getElementById('kpi-packages').textContent = d.packages;
 
-            // RISK
-            if (riskChart) {
-                riskChart.data.labels = Object.keys(data.changesByRisk);
-                riskChart.data.datasets[0].data = Object.values(data.changesByRisk);
-                riskChart.update();
-            }
-
-            // LINE
-            versionLineChart.data.labels = Object.keys(data.packageVersions);
-            versionLineChart.data.datasets[0].data = Object.values(data.packageVersions);
-            versionLineChart.update();
-
-            // IMPACT
-            impactStackedChart.data.labels = data.tableImpacts.tableNames;
-            impactStackedChart.data.datasets[0].data = data.tableImpacts.newColumns;
-            impactStackedChart.data.datasets[1].data = data.tableImpacts.newTables;
-            impactStackedChart.data.datasets[2].data = data.tableImpacts.typeChanges;
-            impactStackedChart.update();
-
-            // TABLE
-            const tbody = document.getElementById("tbody-recent");
-            tbody.innerHTML = data.recentChanges.map(r => `
-                <tr>
-                    <td><strong>${r.tableName}</strong></td>
-                    <td>${r.changeType}</td>
-                    <td><span class="badge ${r.riskLevel === 'High' ? 'bg-danger' : r.riskLevel === 'Medium' ? 'bg-warning text-dark' : 'bg-success'}">${r.riskLevel}</span></td>
-                    <td>${new Date(r.detectedAt).toLocaleString('fr-FR')}</td>
-                </tr>
-            `).join('');
-        });
-
-        conn.start().catch(err => console.error(err));
-    </script>
-
-    }
-    <!-- SignalR
-    <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.0/dist/browser/signalr.min.js"></script>
-    <script>
-        const conn = new signalR.HubConnectionBuilder()
-            .withUrl("/hub")
-            .withAutomaticReconnect()
-            .build();
-
-        conn.on("refresh", function (data) {
-            // ── KPI cards ──────────────────────────────────
-            document.getElementById("kpi-total").textContent    = data.totalChangesDetected;
-            document.getElementById("kpi-today").textContent    = data.todayChanges;
-            document.getElementById("kpi-packages").textContent = data.packagesGenerated;
-
-            // ── Graphique Types de changements ─────────────
-            typeChart.data.labels             = Object.keys(data.changesByType);
-            typeChart.data.datasets[0].data   = Object.values(data.changesByType);
-            typeChart.update();
-
-            // ── Graphique Risques ──────────────────────────
-            riskChart.data.labels             = Object.keys(data.changesByRisk);
-            riskChart.data.datasets[0].data   = Object.values(data.changesByRisk);
-            riskChart.update();
-
-            // ── Graphique Versions ETL ─────────────────────
-            versionLineChart.data.labels           = Object.keys(data.packageVersions);
-            versionLineChart.data.datasets[0].data = Object.values(data.packageVersions);
-            versionLineChart.update();
-
-            // ── Stacked bar Impacts ────────────────────────
-            impactStackedChart.data.labels             = data.tableImpacts.tableNames;
-            impactStackedChart.data.datasets[0].data   = data.tableImpacts.newColumns;
-            impactStackedChart.data.datasets[1].data   = data.tableImpacts.newTables;
-            impactStackedChart.data.datasets[2].data   = data.tableImpacts.typeChanges;
-            impactStackedChart.update();
-
-            // ── Tableau changements récents ────────────────
-            const tbody = document.getElementById("tbody-recent");
-            tbody.innerHTML = data.recentChanges.map(r => `
-                <tr>
-                    <td><strong>${r.tableName}</strong></td>
-                    <td>${r.changeType}</td>
-                    <td><span class="badge ${r.riskLevel === 'High' ? 'bg-danger' : r.riskLevel === 'Medium' ? 'bg-warning text-dark' : 'bg-success'}">${r.riskLevel}</span></td>
-                    <td>${new Date(r.detectedAt).toLocaleString('fr-FR')}</td>
-                </tr>`).join('');
-
-            // ── Timestamp ──────────────────────────────────
-            document.getElementById("last-update").textContent =
-                "Mis à jour : " + new Date().toLocaleTimeString('fr-FR');
-        });
-
-        conn.start().catch(err => console.error("SignalR:", err));
-    </script>
-    <script>
-        // On entoure de ' ' pour que Visual Studio voit une chaîne de caractères valide
-        // JSON.parse convertira cette chaîne en véritable objet/tableau JS à l'exécution
-        const typeLabels = JSON.parse('@Html.Raw(Json.Serialize(Model.ChangesByType.Keys))');
-        const typeValues = JSON.parse('@Html.Raw(Json.Serialize(Model.ChangesByType.Values))');
-
-        const riskLabels = JSON.parse('@Html.Raw(Json.Serialize(Model.ChangesByRisk.Keys))');
-        const riskValues = JSON.parse('@Html.Raw(Json.Serialize(Model.ChangesByRisk.Values))');
-
-        // Initialisation de l'Histogramme
-        const ctxType = document.getElementById('typeChart')?.getContext('2d');
-        if (ctxType) {
-            const typeChart = new Chart(ctxType, {
+            // ── Type Chart ──────────────────────────────────────────
+            makeChart('typeChart', {
                 type: 'bar',
                 data: {
-                    labels: typeLabels,
+                    labels: d.typeKeys,
+                    datasets: [{ label: 'Nombre de changements', data: d.typeVals, backgroundColor: '#4e73df' }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // ── Line Chart (Versions) ───────────────────────────────
+            makeChart('versionLineChart', {
+                type: 'line',
+                data: {
+                    labels: d.pkgKeys,
                     datasets: [{
-                        label: 'Nombre de changements',
-                        data: typeValues,
-                        backgroundColor: '#4e73df'
+                        label: 'Version', data: d.pkgVals,
+                        borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,0.1)',
+                        fill: true, tension: 0.4, pointRadius: 6, pointBackgroundColor: '#1e293b'
                     }]
                 },
                 options: {
-                    responsive: true,
-                    maintainAspectRatio: false, // important
-                    plugins: {
-                        legend: { display: true }
-                    },
+                    responsive: true, maintainAspectRatio: false,
                     scales: {
-                        x: {
-                            ticks: { autoSkip: false }
-                        }
+                        y: { min: 1, max: 10, ticks: { stepSize: 1, callback: v => 'v' + v }, title: { display: true, text: 'Version' } },
+                        x: { title: { display: true, text: 'Packages ETL' } }
                     }
                 }
             });
+
+            // ── Impact Stacked Chart ────────────────────────────────
+            makeChart('impactStackedChart', {
+                type: 'bar',
+                data: {
+                    labels: d.impNames,
+                    datasets: [
+                        { label: 'Ajout Colonne', data: d.impCols,  backgroundColor: '#3498db' },
+                        { label: 'Ajout Table',   data: d.impTbls,  backgroundColor: '#e67e22' },
+                        { label: 'Change Type',   data: d.impTypes, backgroundColor: '#bdc3c7' }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+                    scales: { x: { stacked: true }, y: { stacked: true } },
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+
+            // ── Tableau récent ───────────────────────────────────────
+            const tbody = document.getElementById('tbody-recent');
+            tbody.innerHTML = d.recent.length
+                ? d.recent.map(r => `
+                    <tr class="change-row" data-table-name="${r.tableName}">
+                        <td><strong>${r.tableName}</strong></td>
+                        <td>${r.changeType}</td>
+                        <td><span class="badge ${
+                            r.riskLevel === 'High'   ? 'bg-danger' :
+                            r.riskLevel === 'Medium' ? 'bg-warning text-dark' : 'bg-success'}">
+                            ${r.riskLevel}</span></td>
+                        <td>${new Date(r.detectedAt).toLocaleString('fr-FR')}</td>
+                    </tr>`).join('')
+                : `<tr><td colspan="4" class="text-center text-muted py-3">
+                       <i class="bi bi-inbox me-2"></i>Aucun changement pour la sélection
+                   </td></tr>`;
         }
 
- 
-
-        // Extraction des données du Model C#
-                const labelsPkg = JSON.parse('@Html.Raw(Json.Serialize(Model.PackageVersions.Keys))');
-                const dataVersions = JSON.parse('@Html.Raw(Json.Serialize(Model.PackageVersions.Values))');
-                
-                const ctxLine = document.getElementById('versionLineChart').getContext('2d');
-                new Chart(ctxLine, {
-                    type: 'line',
-                    data: {
-                        labels: labelsPkg, // PackageNames en bas
-                        datasets: [{
-                            label: 'Version Actuelle',
-                            data: dataVersions, // Chiffres de version
-                            borderColor: '#3b82f6',
-                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
-                            borderWidth: 3,
-                            fill: true,
-                            tension: 0.4, // Courbe lisse
-                            pointRadius: 6,
-                            pointBackgroundColor: '#1e293b'
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        scales: {
-                            y: {
-                                min: 1,
-                                max: 10, // Limite à v10 comme demandé
-                                ticks: {
-                                    stepSize: 1,
-                                    callback: function(value) { return 'v' + value; }
-                                },
-                                title: { display: true, text: 'Version' }
-                            },
-                            x: {
-                                title: { display: true, text: 'Packages ETL' }
-                            }
-                        }
-                    }
-                });
-
-                    // 1. On récupère les noms des tables (Dimensions et Fact)
-        const labelsTables = JSON.parse('@Html.Raw(Json.Serialize(Model.TableImpacts.TableNames))');
-
-        // 2. Données pour les 3 méthodes de ton système
-        const dataNewColumns = JSON.parse('@Html.Raw(Json.Serialize(Model.TableImpacts.NewColumns))');
-        const dataNewTables = JSON.parse('@Html.Raw(Json.Serialize(Model.TableImpacts.NewTables))');
-        const dataTypeChanges = JSON.parse('@Html.Raw(Json.Serialize(Model.TableImpacts.TypeChanges))');
-
-        const ctxImpact = document.getElementById('impactStackedChart').getContext('2d');
-        new Chart(ctxImpact, {
-            type: 'bar', // On utilise bar
-            data: {
-                labels: labelsTables, // Noms des tables en vertical
-                datasets: [
-                    {
-                        label: 'Ajout Colonne',
-                        data: dataNewColumns,
-                        backgroundColor: '#3498db', // Bleu (comme Resolved)
-                    },
-                    {
-                        label: 'Ajout Table',
-                        data: dataNewTables,
-                        backgroundColor: '#e67e22', // Orange (comme New)
-                    },
-                    {
-                        label: 'Change Type',
-                        data: dataTypeChanges,
-                        backgroundColor: '#bdc3c7', // Gris (comme Active)
-                    }
-                ]
-            },
-            options: {
-                indexAxis: 'y', // C'est ici qu'on rend le graphique HORIZONTAL
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    x: {
-                        stacked: true, // Empilement activé
-                        title: { display: true, text: 'Nombre de modifications' }
-                    },
-                    y: {
-                        stacked: true, // Empilement activé
-                        title: { display: true, text: 'Tables (Dimensions / Fact)' }
-                    }
-                },
-                plugins: {
-                    legend: { position: 'bottom' }
-                }
-            }
+        // ═══════════════════════════════════════════════════════════
+        // INIT — données Razor (PascalCase depuis Json.Serialize)
+        // ═══════════════════════════════════════════════════════════
+        renderDashboard({
+            TotalChangesDetected : @Model.TotalChangesDetected,
+            TodayChanges         : @Model.TodayChanges,
+            PackagesGenerated    : @Model.PackagesGenerated,
+            ChangesByType        : @Html.Raw(Json.Serialize(Model.ChangesByType)),
+            PackageVersions      : @Html.Raw(Json.Serialize(Model.PackageVersions)),
+            TableImpacts         : @Html.Raw(Json.Serialize(Model.TableImpacts)),
+            RecentChanges        : @Html.Raw(Json.Serialize(Model.RecentChanges))
         });
-         -->
 
+        // ═══════════════════════════════════════════════════════════
+        // SIGNALR — recharge la page à chaque mise à jour
+        // ═══════════════════════════════════════════════════════════
+        const conn = new signalR.HubConnectionBuilder()
+            .withUrl("/hub")
+            .withAutomaticReconnect()
+            .build();
 
-   
-
- 
- 
-
-
+        conn.on("refresh", () => window.location.reload());
+        conn.start().catch(err => console.error("SignalR:", err));
+    </script>
+}
